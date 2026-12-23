@@ -1,0 +1,22 @@
+name: Destination review
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+        with:
+          distribution: temurin
+          java-version: '21'
+      - run: bash ci/verify.sh
+      - name: Check destination receipts from two isolated imports
+        run: python3 lab/verify.py
+      - if: always()
+        run: bash ci/guard.sh

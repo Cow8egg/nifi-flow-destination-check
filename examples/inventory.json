@@ -1,0 +1,24 @@
+{
+  "revision": "stage-14",
+  "complete": true,
+  "mode": "reuse",
+  "contexts": {
+    "Shared": {
+      "name": "Shared",
+      "parameters": [
+        {
+          "name": "endpoint",
+          "value": "http://blue:8000",
+          "sensitive": false
+        }
+      ],
+      "inheritedParameterContexts": []
+    }
+  },
+  "flows": [],
+  "credentialFree": [
+    "41000000-0000-4000-8000-000000000011",
+    "41000000-0000-4000-8000-000000000013",
+    "41000000-0000-4000-8000-000000000021"
+  ]
+}

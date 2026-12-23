@@ -1,0 +1,9 @@
+#!/bin/sh
+# Usage: ./check FLOW INVENTORY POLICY [FRESH_INVENTORY]
+set -eu
+base=$(CDPATH= cd -- "$(dirname "$0")" && pwd)
+if [ ! -f "$base/target/classes/routes/Main.class" ]; then
+  echo 'Build with mvn clean verify first.' >&2
+  exit 2
+fi
+exec java -Xmx384m -cp "$base/target/classes:$base/target/dependency/*" routes.Main "$@"

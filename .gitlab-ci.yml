@@ -1,0 +1,12 @@
+# Use a disposable Linux shell executor with Java 21, Maven, Python and local Docker.
+variables:
+  GIT_DEPTH: "0"
+verify:
+  timeout: 30 minutes
+  script:
+    - |
+      set -euo pipefail
+      trap 'status=$?; bash ci/guard.sh || exit 1; exit "$status"' EXIT
+      bash ci/verify.sh
+      python3 lab/verify.py
+      bash ci/audit.sh
